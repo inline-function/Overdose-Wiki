@@ -115,8 +115,10 @@ export function ReportPage() {
   useEffect(() => {
     if (scrolled.current) return;
     scrolled.current = true;
+    // 稍尽春风先让人看见夏天的河岸，再自己往下读。
+    if (report?.no === 74) return;
     requestAnimationFrame(() => currentRef.current?.scrollIntoView?.({ block: 'nearest' }));
-  }, [focusKey]);
+  }, [focusKey, report?.no]);
 
   useEffect(() => {
     if (!report) return;
@@ -236,8 +238,28 @@ export function ReportPage() {
     go(target);
   }
 
+  const springBg = `${import.meta.env.BASE_URL}assets-private/bg/bg_dlc_summer_street_wide.png`;
+  const isSpring = report.no === 74;
+
   return (
-    <article className={p.page}>
+    <article
+      className={`${p.page}${isSpring ? ` ${p.springPage}` : ''}`}
+      style={
+        isSpring
+          ? {
+              backgroundImage: `linear-gradient(rgba(243, 234, 216, 0.86), rgba(243, 234, 216, 0.94)), url("${springBg}")`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center top',
+              backgroundRepeat: 'no-repeat',
+            }
+          : undefined
+      }
+    >
+      {isSpring && (
+        <figure className={p.springHero}>
+          <img src={springBg} alt={tr('report.springAlt')} />
+        </figure>
+      )}
       <header className={p.articleHeader}>
         <h1 className={p.pageTitle}>{report.title}</h1>
         <span className={p.tag}>

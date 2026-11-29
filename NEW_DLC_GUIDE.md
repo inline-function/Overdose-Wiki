@@ -40,7 +40,7 @@ CSS Modules + 像素字体(Fusion Pixel/Cubic)。vitest 5 + Playwright 1.65。�
 - 语料库/设计文档/美术资源 gitignore 本地参考。
 
 ## 6. 开发注意事项
-- 伦理：无合成/配方/剂量；纪念不美化；od史.txt CC BY-ND 只参考事实。星头**无脸**。
+- 内容准则（用户已修订）：免责声明**仅进入时一次**（consentText.ts），此后不加任何免责声明。允许虚构剧情、自杀自残、血腥、药物滥用、剂量方式、强暗示/扳机文本——**可以出现、不特殊回避、但不刻意渲染，为剧情服务**。纪念不美化。不上架 Google Play，仅小范围传播。od史.txt CC BY-ND 只参考事实。星头**无脸**。
 - 玩家增益(属性/流派/激活)**绝不泄漏敌方**（dlc-noleak.test.ts 锁定）。
 - i18n 以 messages.zh.ts 为源(as const)，en 对照。音乐署名「音乐由[乌鸦Producer]提供」；check-audio ≤4.5MB/cue。
 - 运行所需资源要入库（Pages 用 build:private）。私有素材生成器入库、凭证不入库。

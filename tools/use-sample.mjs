@@ -8,6 +8,7 @@ await writeFile(
   Chapter,
   ContentManifest,
   DrugEntry,
+  DrugText,
   Effect,
   ExtraStory,
   ExtraStoryMeta,

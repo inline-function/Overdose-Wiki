@@ -15,13 +15,13 @@ export const CONSENT_SECTIONS_EN: ConsentSection[] = [
   {
     title: 'Psychological warning',
     items: [
-      'This work contains depictions of mental suffering, suicide, self-harm, drug abuse and death. If you are in a state you cannot bear, please think carefully about whether to go on.',
+      'This work contains depictions of mental suffering, suicide, self-harm, gore, drug abuse and death, and may include strongly suggestive and triggering text. If you are in a state you cannot bear, please think carefully about whether to go on.',
     ],
   },
   {
     title: 'Depictions of unhealthy drug use',
     items: [
-      'We will not teach you how to abuse: no doses, no recipes, no sources. We will not talk you out of it either: no slogans, no sermons, no performative helpline number handed to you to call. All we do is record — describe what happened, and why those people went down that road.',
+      'Doses and methods may appear as part of the story, serving the narrative rather than instruction or encouragement. We neither specially avoid them nor dwell on them. We will not teach you how to abuse, nor talk you out of it: no slogans, no sermons. All we do is record — describe what happened, and why those people went down that road.',
     ],
   },
   {

@@ -14,7 +14,7 @@ describe('场景配乐与背景', () => {
         scenes.push({ id: scene.id, cue, loop: CUES[cue].loop });
       }
     }
-    expect(scenes.length).toBeGreaterThan(100);
+    expect(scenes.length).toBeGreaterThan(90);
     // 只有终章最后一幕允许用不循环的片尾曲
     const nonLoop = scenes.filter((scene) => !scene.loop);
     expect(nonLoop.map((scene) => scene.id)).toEqual(['ch04.s40']);

@@ -98,7 +98,7 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "快购买苏糖酸镁与茶氨酸吧。"
+          "text": "快去买苏糖酸镁和茶氨酸吧。"
         }
       ],
       "next": "ch03.s03"
@@ -110,7 +110,9 @@
       "title": "撤离点",
       "summary": "别人教她走撤离点「死亡」。后藤说：我教你另一个撤离点——「再来」。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "搬演：停顿与应答为戏剧化补充，撤离点台词见50号报告"
+      ],
       "stage": {
         "bg": "bg_higan_home",
         "bust": {
@@ -143,12 +145,7 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "还要用茶氨酸。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "后藤",
-          "text": "茶氨酸可以镇静，还不会影响情绪。"
+          "text": "还要用茶氨酸。茶氨酸可以镇静，还不会影响情绪。"
         },
         {
           "type": "dialogue",
@@ -169,6 +166,15 @@
           "type": "dialogue",
           "speaker": "后藤",
           "text": "认清自己的目的！"
+        },
+        {
+          "type": "narration",
+          "text": "聊天框停顿了很久。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "彼岸境",
+          "text": "……好。那我再试一次。"
         }
       ],
       "next": "ch03.s04"
@@ -192,7 +198,7 @@
       "beats": [
         {
           "type": "narration",
-          "text": "苏糖酸镁、茶氨酸、舍曲林、右美沙芬，组合测试。"
+          "text": "几天后，她把买回来的东西摆在桌上。苏糖酸镁、茶氨酸、舍曲林、右美沙芬，开始组合测试。"
         },
         {
           "type": "dialogue",
@@ -226,41 +232,12 @@
           "text": "舒服死了，像夏天的舒爽的微风轻轻抚过身体。"
         }
       ],
-      "next": "ch03.s05"
-    },
-    {
-      "id": "ch03.s05",
-      "chapterId": "ch03",
-      "order": 5,
-      "title": "汉堡",
-      "summary": "她的体重一直在九十斤到一百斤出头浮动。汉堡是这辈子吃过最好吃的。",
-      "flags": [],
-      "sourceRefs": [],
-      "stage": {
-        "bg": "bg_dlc_noodle_shop",
-        "bust": {
-          "speaker": "彼岸境",
-          "expr": "smile"
-        }
-      },
-      "cue": "ch03",
-      "beats": [
-        {
-          "type": "narration",
-          "text": "她的体重一直在九十斤到一百斤出头一点的地方浮动。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "这汉堡是我这辈子吃过最好吃的。"
-        }
-      ],
       "next": "ch03.s06"
     },
     {
       "id": "ch03.s06",
       "chapterId": "ch03",
-      "order": 6,
+      "order": 5,
       "title": "童年的回闪",
       "summary": "童年、新年、游玩、过节、回老家。他试过回想糟糕的事，却根本无法回想。",
       "flags": [],
@@ -306,7 +283,7 @@
     {
       "id": "ch03.s07",
       "chapterId": "ch03",
-      "order": 7,
+      "order": 6,
       "title": "荒唐的世界",
       "summary": "她说人生的每一刻都在眼前。她也想成为波奇老师的助手。",
       "flags": [],
@@ -346,7 +323,7 @@
     {
       "id": "ch03.s08",
       "chapterId": "ch03",
-      "order": 8,
+      "order": 7,
       "title": "人生的每一刻",
       "summary": "她说不止是老师，是信仰一般的崇拜。人生意义不只是爱一个人。",
       "flags": [],
@@ -391,7 +368,7 @@
     {
       "id": "ch03.s09",
       "chapterId": "ch03",
-      "order": 9,
+      "order": 8,
       "title": "助手",
       "summary": "普罗米修斯把火种带到人间。她说：我们一起来吧。",
       "flags": [],
@@ -423,7 +400,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我姐姐我身边的所有人都能被拯救。"
+          "text": "我姐姐，我身边的所有人都能被拯救。"
         },
         {
           "type": "dialogue",
@@ -436,7 +413,7 @@
     {
       "id": "ch03.s10",
       "chapterId": "ch03",
-      "order": 10,
+      "order": 9,
       "title": "洁净",
       "summary": "有人找她接非绿。她说：卖淫就卖淫，哪来的圆角。",
       "flags": [],
@@ -457,12 +434,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我做不来。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "我一直在维持自身的洁净。"
+          "text": "我做不来。我一直在维持自身的洁净。"
         },
         {
           "type": "dialogue",
@@ -472,12 +444,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我很讨厌这种润饰。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "卖淫就卖淫，哪来的圆角。"
+          "text": "我很讨厌这种润饰。卖淫就卖淫，哪来的圆角。"
         },
         {
           "type": "dialogue",
@@ -492,22 +459,12 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "还说什么想结婚谈恋爱那种，一下就现出原形本性。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "后藤",
-          "text": "什么玩意。我回忆都好恶心。"
+          "text": "还说什么想结婚谈恋爱那种，一下就现出原形。什么玩意，我回忆都觉得恶心。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "刚刚被人表白了，呃…累了。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "我没说啥。反正我不接受。"
+          "text": "刚刚被人表白了，呃……累了。我没说啥，反正我不接受。"
         }
       ],
       "next": "ch03.s11"
@@ -515,8 +472,8 @@
     {
       "id": "ch03.s11",
       "chapterId": "ch03",
-      "order": 11,
-      "title": "拒绝表白",
+      "order": 10,
+      "title": "退路",
       "summary": "后藤说：路是错的，但把她们逼到这一步的家庭、学校和社会，错得更重。",
       "flags": [],
       "sourceRefs": [],
@@ -532,7 +489,7 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "你别骂她们。"
+          "text": "不过你别骂她们。"
         },
         {
           "type": "dialogue",
@@ -576,7 +533,7 @@
         },
         {
           "type": "narration",
-          "text": "境沉默。"
+          "text": "彼岸境沉默了一会儿，没有再接话。"
         }
       ],
       "next": "ch03.s12"
@@ -584,7 +541,7 @@
     {
       "id": "ch03.s12",
       "chapterId": "ch03",
-      "order": 12,
+      "order": 11,
       "title": "陌陌",
       "summary": "陌陌的苏糖酸镁跟茶氨酸到了。情况不太好，今晚她想要右美沙芬。",
       "flags": [],
@@ -599,19 +556,23 @@
       "cue": "ch03",
       "beats": [
         {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "老师，陌陌她的苏糖酸镁跟茶氨酸到了。"
+          "type": "narration",
+          "text": "作为助手，她开始帮身边的人试着走这套方案。第一个是陌陌。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我让她吃苏糖酸镁跟茶氨酸、舍曲林、右美沙芬。"
+          "text": "老师，陌陌的苏糖酸镁和茶氨酸到了。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "情况不太好，刚刚开始舒服现在又抑郁有想不开念头。"
+          "text": "我让她吃苏糖酸镁、茶氨酸、舍曲林、右美沙芬。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "彼岸境",
+          "text": "情况不太好，刚刚开始舒服，现在又抑郁，有想不开的念头。"
         },
         {
           "type": "dialogue",
@@ -621,12 +582,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "今晚我要右美沙芬。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "感觉茶氨酸跟苏糖酸镁的测试也差不多了吧老师。"
+          "text": "今晚我要右美沙芬。感觉茶氨酸和苏糖酸镁的测试也差不多了吧，老师。"
         }
       ],
       "next": "ch03.s13"
@@ -634,7 +590,7 @@
     {
       "id": "ch03.s13",
       "chapterId": "ch03",
-      "order": 13,
+      "order": 12,
       "title": "苏镁测试",
       "summary": "能抗焦虑、心情平稳、安眠。但没有右美沙芬那种失去理智的感觉。",
       "flags": [],
@@ -671,12 +627,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "接下来我要怎么 o 呢老师？"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "还有什么要实验的吗，请务必让我来点右美沙芬。"
+          "text": "接下来我要怎么 o 呢老师？还有什么要实验的吗，请务必让我来点右美沙芬。"
         }
       ],
       "next": "ch03.s14"
@@ -684,11 +635,13 @@
     {
       "id": "ch03.s14",
       "chapterId": "ch03",
-      "order": 14,
+      "order": 13,
       "title": "过载",
       "summary": "十二勺。陌陌的案例出现了反作用，一两个小时后反而有强烈的紫砂欲望。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "创作旁白：药片改不了墙外的门锁；陌陌处境见50号报告"
+      ],
       "stage": {
         "bg": "bg_archive",
         "bust": {
@@ -706,12 +659,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "12 勺。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "会有耐受吗？"
+          "text": "12 勺。会有耐受吗？"
         },
         {
           "type": "dialogue",
@@ -721,7 +669,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "药效进行到一两个小时后反而有强烈的紫砂欲望。"
+          "text": "药效进行到一两个小时后，反而有强烈的紫砂欲望。"
         },
         {
           "type": "dialogue",
@@ -731,21 +679,16 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "我猜测，其现在处境也不好。"
+          "text": "我猜测，他现在处境也不好。"
         },
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "他母亲对他仍有强大的控制欲与监视欲。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "后藤",
-          "text": "像监督犯人一样盯着他各种东西，没有自由。"
+          "text": "母亲对他仍有强大的控制欲与监视欲，像监督犯人一样盯着他各种东西，没有自由。"
         },
         {
           "type": "narration",
-          "text": "这是陌陌的处境。",
+          "text": "这是陌陌的处境，药片改不了墙外的门锁。",
           "fx": "tear"
         }
       ],
@@ -754,11 +697,13 @@
     {
       "id": "ch03.s15",
       "chapterId": "ch03",
-      "order": 15,
+      "order": 14,
       "title": "反解离",
       "summary": "她快被情绪传染和怨气淹没了。增强认知，反而更清楚地看见困境。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "50号报告：后藤真实回复「很有可能吧」保留；搬演旁白为补充"
+      ],
       "stage": {
         "bg": "bg_archive",
         "bust": {
@@ -771,37 +716,22 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "紫砂真的很难劝解老师，真的好累。"
+          "text": "紫砂真的很难劝解，老师，真的好累。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我自己快被别人影响的崩不住了。"
+          "text": "我刚刚一直陪着他打电话劝他，但是真的尽力了。我自己快被别人影响得崩不住了。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我刚刚一直陪着他打电话劝解他，但是真的尽力了。"
+          "text": "我已经快被情绪传染和怨气淹没了，喘不过气，于是现在没有回复他消息。"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "我已经快被情绪传染和怨气淹没了，自己都崩不住了，喘不过气。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "于是我现在没有回复他消息。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "我一直在试图救每一个人，但是真的都很难做到。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "特别是我身边人每个人都有负面情绪的时候。"
+          "text": "我一直在试图救每一个人，但是真的都很难做到。特别是身边每个人都有负面情绪的时候。"
         },
         {
           "type": "dialogue",
@@ -811,12 +741,16 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "如果增强认知后，更加清楚地认知到自己的困境了呢？"
+          "text": "如果增强认知后，更加清楚地认知到自己的困境，却又什么都改不了呢？"
         },
         {
           "type": "dialogue",
           "speaker": "后藤",
           "text": "很有可能吧。"
+        },
+        {
+          "type": "narration",
+          "text": "屏幕安静了几秒。她没有再提苏糖酸镁。"
         },
         {
           "type": "dialogue",
@@ -835,11 +769,13 @@
     {
       "id": "ch03.s16",
       "chapterId": "ch03",
-      "order": 16,
+      "order": 15,
       "title": "失控",
       "summary": "去年她一个人在家，彻底失去理智，意识完全陷入幻觉。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "50号报告：「不愧是一家人」「你还挺容易精神分裂」为真实引语，保留"
+      ],
       "stage": {
         "bg": "bg_higan_home",
         "bust": {
@@ -863,12 +799,7 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "回忆起来当时好像完全不觉得那些幻觉有什么问题。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "认为幻觉是合理存在的一样。"
+          "text": "回忆起来，当时好像完全不觉得那些幻觉有什么问题，认为幻觉是合理存在的一样。"
         },
         {
           "type": "dialogue",
@@ -878,12 +809,7 @@
         {
           "type": "dialogue",
           "speaker": "后藤",
-          "text": "是的。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "后藤",
-          "text": "你还挺容易精神分裂。"
+          "text": "是的。你还挺容易精神分裂。"
         },
         {
           "type": "dialogue",
@@ -901,7 +827,7 @@
     {
       "id": "ch03.s17",
       "chapterId": "ch03",
-      "order": 17,
+      "order": 16,
       "title": "安全锚",
       "summary": "醒来时思维不正常，怕自己疯掉。后藤说：不用怕，有我在。",
       "flags": [],
@@ -928,17 +854,12 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "那老师我为什么还能安然无恙地恢复过来。"
+          "text": "那老师我为什么还能安然无恙地恢复过来？"
         },
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "睡不着了呜呜呜。害怕。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "怕自己疯掉。"
+          "text": "睡不着了呜呜呜。害怕。怕自己疯掉。"
         },
         {
           "type": "dialogue",
@@ -961,9 +882,9 @@
     {
       "id": "ch03.s18",
       "chapterId": "ch03",
-      "order": 18,
+      "order": 17,
       "title": "拥抱之后",
-      "summary": "她抱住老师。现实里她只能抱枕头。",
+      "summary": "她在聊天框里抱住老师。现实里她只能抱枕头。",
       "flags": [],
       "sourceRefs": [],
       "stage": {
@@ -977,7 +898,7 @@
       "beats": [
         {
           "type": "narration",
-          "text": "她抱住老师。",
+          "text": "她在聊天框里抱住老师。",
           "fx": "glow"
         },
         {
@@ -991,6 +912,55 @@
           "text": "现实我只能抱枕头。"
         }
       ],
+      "next": "ch03.s18b"
+    },
+    {
+      "id": "ch03.s18b",
+      "chapterId": "ch03",
+      "order": 18,
+      "title": "汉堡",
+      "summary": "三月十一日凌晨。她睡不着想磕药，翻出一个月前别人给她点外卖的旧图。",
+      "flags": [],
+      "sourceRefs": [
+        "50号报告 2024.03.11.03:06 / 04:12（图片 2024.02.08.00:27）；体重95/96斤"
+      ],
+      "stage": {
+        "bg": "bg_dlc_noodle_shop",
+        "bust": {
+          "speaker": "彼岸境",
+          "expr": "tired"
+        }
+      },
+      "cue": "ch03",
+      "beats": [
+        {
+          "type": "narration",
+          "text": "她的体重一直在九十斤到一百斤出头一点的地方浮动。"
+        },
+        {
+          "type": "narration",
+          "text": "三月十一日，凌晨三点零六分。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "彼岸境",
+          "text": "老师我半夜睡不着想磕药，呜呜呜。"
+        },
+        {
+          "type": "narration",
+          "text": "一个小时后，她发来一张旧截图——是一个月前的深夜，有人给她点过一份外卖。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "彼岸境",
+          "text": "想念。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "彼岸境",
+          "text": "这汉堡是我这辈子吃过最好吃的。"
+        }
+      ],
       "next": "ch03.s19"
     },
     {
@@ -998,9 +968,11 @@
       "chapterId": "ch03",
       "order": 19,
       "title": "拜拜",
-      "summary": "右仔给她红包。她说：我下辈子一定会如愿的。",
+      "summary": "后藤失联两天，没读到她的告别。右仔给她红包。她说：我下辈子一定会如愿的。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "50号报告 2024.03.11.07:14（失联至13号）/ 2024.03.12.12:18（红包）"
+      ],
       "stage": {
         "bg": "bg_higan_home",
         "bust": {
@@ -1011,6 +983,14 @@
       "cue": "ch03",
       "beats": [
         {
+          "type": "narration",
+          "text": "当天早上七点十四分，后藤失去了外界联络，直到十三号才重新上线。"
+        },
+        {
+          "type": "narration",
+          "text": "那两条消息在未读列表里躺了两天。"
+        },
+        {
           "type": "dialogue",
           "speaker": "彼岸境",
           "text": "老师。"
@@ -1018,16 +998,11 @@
         {
           "type": "dialogue",
           "speaker": "彼岸境",
-          "text": "可能我今天。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "彼岸境",
-          "text": "就直接拜拜了。"
+          "text": "可能我今天，就直接拜拜了。"
         },
         {
           "type": "narration",
-          "text": "右仔给她一个红包。"
+          "text": "第二天中午，群里的右仔看见她的消息，给她发了一个红包。"
         },
         {
           "type": "dialogue",
@@ -1037,17 +1012,7 @@
         {
           "type": "dialogue",
           "speaker": "右仔",
-          "text": "别这样说。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "右仔",
-          "text": "我希望你好好活下去。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "右仔",
-          "text": "绵薄之力。"
+          "text": "别这样说。我希望你好好活下去。绵薄之力。"
         },
         {
           "type": "dialogue",
@@ -1069,51 +1034,42 @@
       "title": "手机关机24小时",
       "summary": "小郁问：小境她去世了吗？她的手机关机了。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "50号报告 2024.03.13.19:34 起"
+      ],
       "stage": {
         "bg": "bg_archive"
       },
       "cue": "tension",
       "beats": [
         {
-          "type": "dialogue",
-          "speaker": "小郁",
-          "text": "波奇，小境她去世了吗？"
+          "type": "narration",
+          "text": "十三号晚上，和她同城的朋友小郁找上了后藤。"
         },
         {
           "type": "dialogue",
           "speaker": "小郁",
-          "text": "我很担心她，她联系你了吗？"
+          "text": "波奇，小境她去世了吗？我很担心她，她联系你了吗？"
         },
         {
           "type": "dialogue",
           "speaker": "小郁",
-          "text": "她的手机关机了，她已经 24 小时没有消息了。"
+          "text": "她的手机关机了，已经 24 小时没有消息了。"
         },
         {
           "type": "dialogue",
           "speaker": "小郁",
-          "text": "她好像死掉了…手机关机消息不回。"
+          "text": "她好像死掉了……手机关机，消息不回。"
         },
         {
           "type": "dialogue",
           "speaker": "小郁",
-          "text": "会死人吗？"
+          "text": "会死人吗？她手上有美金刚和金刚烷胺两种药，她吃了一瓶盖美金刚。"
         },
         {
           "type": "dialogue",
           "speaker": "小郁",
-          "text": "她手上有美金刚和金刚烷胺两种药，她吃了一瓶盖美金刚。"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "小郁",
-          "text": "吃了会晕几天还是会死掉？"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "小郁",
-          "text": "我担心的要疯掉了。"
+          "text": "吃了会晕几天还是会死掉？我担心得要疯掉了。"
         },
         {
           "type": "minigame",
@@ -1139,12 +1095,12 @@
       "beats": [
         {
           "type": "narration",
-          "text": "五月五日。他们根本找不到报告者。警方根本找不到。",
+          "text": "五月五日。他们根本找不到小境，警方也找不到。",
           "fx": "gloom"
         },
         {
           "type": "narration",
-          "text": "报告者就消失在北方大城市里摄像头最多的街上。"
+          "text": "她就那样消失在北方大城市里摄像头最多的街上。"
         },
         {
           "type": "narration",
@@ -1152,49 +1108,7 @@
         },
         {
           "type": "narration",
-          "text": "后来，我们认为报告者已故。"
-        }
-      ],
-      "next": "ch03.s22"
-    },
-    {
-      "id": "ch03.s22",
-      "chapterId": "ch03",
-      "order": 22,
-      "title": "为什么",
-      "summary": "为什么？",
-      "flags": [],
-      "sourceRefs": [],
-      "stage": {
-        "bg": "bg_beijing"
-      },
-      "cue": "disappear",
-      "beats": [
-        {
-          "type": "narration",
-          "text": "为什么？",
-          "fx": "vignette"
-        }
-      ],
-      "next": "ch03.s23"
-    },
-    {
-      "id": "ch03.s23",
-      "chapterId": "ch03",
-      "order": 23,
-      "title": "到底哪里出错",
-      "summary": "到底哪里出了错误。",
-      "flags": [],
-      "sourceRefs": [],
-      "stage": {
-        "bg": "bg_residential_path"
-      },
-      "cue": "disappear",
-      "beats": [
-        {
-          "type": "narration",
-          "text": "到底哪里出了错误。",
-          "fx": "gloom"
+          "text": "后来，他们认为彼岸境已故。"
         }
       ],
       "next": "ch03.s24"
@@ -1202,16 +1116,28 @@
     {
       "id": "ch03.s24",
       "chapterId": "ch03",
-      "order": 24,
+      "order": 22,
       "title": "空街",
-      "summary": "空街。到底哪里出了错误。",
+      "summary": "摄像头亮着，街上人来人往。到底哪里出了错误。",
       "flags": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "50号报告 2024.03.12.12:18（最后消息）；摄像头意象见报告结尾"
+      ],
       "stage": {
         "bg": "bg_residential_path"
       },
       "cue": "disappear",
       "beats": [
+        {
+          "type": "narration",
+          "text": "为什么？",
+          "fx": "vignette"
+        },
+        {
+          "type": "narration",
+          "text": "路口的摄像头还亮着，街上人来人往，聊天记录停在三月十二号中午。",
+          "fx": "gloom"
+        },
         {
           "type": "narration",
           "text": "到底哪里出了错误。"

@@ -109,7 +109,6 @@ test.describe('i18n: default locale and switch', () => {
     await page.getByRole('button', { name: 'Clear', exact: true }).click();
     await page.getByRole('button', { name: 'Escape', exact: true }).click();
     await page.getByRole('button', { name: 'Proceed' }).click();
-    await page.getByRole('textbox', { name: 'Type "sea" to let go.' }).fill('sea');
     await page.getByRole('button', { name: 'sea', exact: true }).click();
     await expect(page.getByText('The archive is cleared.')).toBeVisible({ timeout: 30000 });
     await expect(page.evaluate(() => document.documentElement.lang)).resolves.toBe('en');

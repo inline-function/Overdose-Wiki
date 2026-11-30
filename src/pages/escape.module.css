@@ -1,0 +1,24 @@
+.term { min-height: 100%; background: #0b0f0c; color: #cfe8cf; font-family: var(--font-mono, monospace); padding: calc(4 * var(--u)); }
+.kicker { color: #6fa06f; letter-spacing: .2em; font-size: calc(3 * var(--u)); }
+.title { color: #e8f5e8; font-size: calc(6 * var(--u)); margin: calc(2 * var(--u)) 0; }
+.panel { border: var(--bw-2) solid #2e4a2e; background: #101a10; padding: calc(3 * var(--u)); margin-top: calc(3 * var(--u)); }
+.act { color: #9fd09f; font-size: calc(4 * var(--u)); margin: 0 0 calc(2 * var(--u)); }
+.line { font-size: calc(3.5 * var(--u)); line-height: 1.7; margin: calc(1.5 * var(--u)) 0; }
+.count { color: #6fa06f; font-size: calc(3 * var(--u)); }
+.row { display: flex; gap: calc(2 * var(--u)); flex-wrap: wrap; margin-top: calc(2 * var(--u)); }
+.btn, .btnPrimary { font: inherit; font-size: calc(3 * var(--u)); padding: calc(1.5 * var(--u)) calc(3 * var(--u)); border: var(--bw-2) solid #2e4a2e; background: #162416; color: #cfe8cf; cursor: pointer; }
+.btnPrimary { background: #2e4a2e; color: #e8f5e8; }
+.btn:disabled { opacity: .4; cursor: default; }
+.bundle { margin: calc(2 * var(--u)) 0; }
+.bundleTitle { color: #9fd09f; font-size: calc(3 * var(--u)); }
+.item, .itemGone { display: flex; justify-content: space-between; align-items: center; gap: calc(2 * var(--u)); padding: calc(1 * var(--u)) 0; border-bottom: 1px dashed #223a22; }
+.itemGone { opacity: .35; }
+.itemTitle { font-size: calc(3 * var(--u)); }
+.input { font: inherit; font-size: calc(4 * var(--u)); background: #0b0f0c; color: #e8f5e8; border: var(--bw-2) solid #2e4a2e; padding: calc(1.5 * var(--u)); width: 100%; }
+.log { max-height: 50vh; overflow-y: auto; }
+.gone { opacity: .3; font-size: calc(3 * var(--u)); line-height: 1.6; margin: calc(1 * var(--u)) 0; }
+.active { font-size: calc(3.5 * var(--u)); line-height: 1.6; color: #e8f5e8; animation: reveal .5s ease; }
+.cursor { animation: blink 1s steps(1) infinite; }
+.sea { width: 100%; image-rendering: pixelated; border: var(--bw-2) solid #2e4a2e; margin-top: calc(2 * var(--u)); }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

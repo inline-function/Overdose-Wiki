@@ -57,6 +57,9 @@ const DiscussionPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import('../pages/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 );
+const EscapePage = lazy(() =>
+  import('../pages/EscapePage').then((module) => ({ default: module.EscapePage })),
+);
 const NotFoundPage = lazy(() =>
   import('../pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
@@ -147,6 +150,7 @@ export const router = createHashRouter([
       { path: 'drugs/:id', element: <DrugDetailPage /> },
       { path: 'battle/:id', element: <Navigate to="/" replace /> },
       { path: 'settings', element: <SettingsPage /> },
+      { path: 'escape', element: <EscapePage /> },
       { path: 'extras', element: <ExtrasPage /> },
       { path: 'extras/scene/:sceneId', element: <ChatStoryPage /> },
       { path: 'extras/:id', element: <ChatStoryPage /> },

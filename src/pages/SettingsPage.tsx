@@ -151,7 +151,7 @@ export function SettingsPage() {
             <button
               type="button"
               className={`${p.segButton} ${p.danger}`}
-              onClick={() => setConfirmClear(true)}
+              onClick={() => navigate('/escape?mode=reset')}
             >
               {tr('settings.clear')}
             </button>

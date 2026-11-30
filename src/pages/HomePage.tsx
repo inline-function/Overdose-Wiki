@@ -5,6 +5,8 @@ import manifestoEn from '../content/home-manifesto.en.md?raw';
 import { SAMPLE_REPORT } from '../content/sample';
 import { getChapterMeta, getReportMeta, getSceneMeta } from '../content/registry';
 import { useGameStore } from '../game/store';
+import { isMainComplete } from '../game/completion';
+import { hasEscaped } from '../game/escapeMeta';
 import { useLocale, useT } from '../i18n';
 import p from './pages.module.css';
 
@@ -37,6 +39,7 @@ export function HomePage() {
   const progress = save.completedScenes.length > 0 ? '42%' : '0%';
   const [dlcShake, setDlcShake] = useState(false);
   const dlcUnlocked = save.completedScenes.includes('ch01.s14');
+  const mainComplete = isMainComplete(save);
   const manifesto = locale === 'en' ? manifestoEn : manifestoZh;
   const manifestoLines = manifesto.trim().split(/\r?\n/).filter(Boolean);
 
@@ -49,6 +52,10 @@ export function HomePage() {
           unread: String(Math.max(0, report.segments.length - readCount)),
         })}
       </p>
+
+      {hasEscaped() && (
+        <p className={`${p.small} ${p.muted}`} data-testid="escaped-mark">{tr('escape.escaped')}</p>
+      )}
 
       <div className={p.homeGrid}>
         <section className={p.continueBox} aria-labelledby="continue-title">
@@ -90,9 +97,9 @@ export function HomePage() {
             <button
               type="button"
               className={p.pixelButton}
-              onClick={() => navigate(`/report/${report.id}/replay/${segment}`)}
+              onClick={() => navigate(mainComplete ? '/escape' : `/report/${report.id}/replay/${segment}`)}
             >
-              {tr('home.continueButton')}
+              {mainComplete ? tr('home.escapeButton') : tr('home.continueButton')}
             </button>
           </div>
         </section>

@@ -102,14 +102,16 @@ test.describe('i18n: default locale and switch', () => {
   });
 
   test('clearing the save keeps the chosen language', async ({ page }) => {
-    await seed(page, { loggedIn: false });
-    await page.goto('/#/login');
-    await page.getByRole('button', { name: 'PLAY IN ENGLISH' }).click();
+    await seed(page, { lang: 'en' });
+    await page.goto('/#/settings');
     await expect(page.evaluate(() => document.documentElement.lang)).resolves.toBe('en');
 
-    await page.goto('/#/settings');
     await page.getByRole('button', { name: 'Clear', exact: true }).click();
-    await page.getByRole('button', { name: 'Yes, clear it' }).click();
+    await page.getByRole('button', { name: 'Escape', exact: true }).click();
+    await page.getByRole('button', { name: 'Proceed' }).click();
+    await page.getByRole('textbox', { name: 'Type "sea" to let go.' }).fill('sea');
+    await page.getByRole('button', { name: 'sea', exact: true }).click();
+    await expect(page.getByText('The archive is cleared.')).toBeVisible({ timeout: 30000 });
     await expect(page.evaluate(() => document.documentElement.lang)).resolves.toBe('en');
   });
   test('home, effects, kit and documents read in English', async ({ page }) => {
@@ -188,7 +190,7 @@ test.describe('i18n: default locale and switch', () => {
       '/extras/guixing',
       '/analysis/dxm',
       '/report/7/replay/ch02.s10',
-      '/report/7/replay/ch03.s05',
+      '/report/7/replay/ch03.s06',
       '/afterstory',
       '/search?q=od',
       '/about',

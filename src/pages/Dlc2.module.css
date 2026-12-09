@@ -1,0 +1,1145 @@
+/* DLC2《行将就木》样式：封面 / 战役 / 对局原型 */
+
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07070c;
+  color: var(--c-paper);
+  font-family: var(--font-10);
+}
+
+/* ---------- 封面 ---------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.coverBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  image-rendering: pixelated;
+  animation: coverZoom 9s steps(18, end) both;
+}
+
+.coverShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 7, 12, 0.94) 0%, rgba(7, 7, 12, 0.62) 40%, rgba(7, 7, 12, 0.08) 74%),
+    linear-gradient(0deg, rgba(7, 7, 12, 0.75), transparent 38%);
+}
+
+.coverScan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0 calc(1 * var(--u)),
+    transparent calc(1 * var(--u)) calc(3 * var(--u))
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+.ecg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(8 * var(--u));
+  height: calc(28 * var(--u));
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ecgPath {
+  fill: none;
+  stroke: var(--c-yellow);
+  stroke-width: 1.5;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: ecgDraw 6s linear infinite;
+}
+
+.coverCopy {
+  position: absolute;
+  left: calc(10 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(236 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  animation: copyIn 520ms steps(6, end) both;
+}
+
+.kicker {
+  color: var(--c-yellow);
+  font-size: var(--fs-8);
+  font-family: var(--font-8);
+  letter-spacing: 0.12em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(30 * var(--u));
+  line-height: 1.05;
+  color: var(--c-paper3);
+  text-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 var(--c-red-deep);
+  animation: titleIn 700ms steps(7, end) both;
+}
+
+.subtitle {
+  color: var(--c-yellow2);
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+}
+
+.blurb {
+  color: var(--c-paper2);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  max-width: calc(190 * var(--u));
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  margin-top: calc(2 * var(--u));
+}
+
+.enterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  min-height: calc(22 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  border: var(--bw-2) solid var(--c-paper3);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--c-red-deep);
+  font-family: var(--font-10);
+  font-size: var(--fs-10);
+  cursor: pointer;
+}
+
+.enterBtn:active {
+  transform: translate(calc(1 * var(--u)), calc(1 * var(--u)));
+  box-shadow: none;
+}
+
+.ghostBtn {
+  min-height: calc(22 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border: var(--bw-2) solid rgba(232, 224, 204, 0.42);
+  background: rgba(11, 10, 16, 0.7);
+  color: var(--c-paper2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  cursor: pointer;
+}
+
+.ghostBtn:active {
+  transform: translate(calc(1 * var(--u)), calc(1 * var(--u)));
+}
+
+.back {
+  position: absolute;
+  top: calc(4 * var(--u));
+  right: calc(4 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border: var(--bw-2) solid rgba(232, 224, 204, 0.42);
+  background: rgba(11, 10, 16, 0.7);
+  color: var(--c-paper3);
+  cursor: pointer;
+}
+
+/* ---------- 战役 ---------- */
+.campaign {
+  position: absolute;
+  inset: 0;
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  overflow: auto;
+  background: var(--c-void);
+  animation: copyIn 320ms steps(4, end) both;
+}
+
+.campaignTitle {
+  margin: 0 0 calc(2 * var(--u));
+  font-family: var(--font-display);
+  font-size: calc(18 * var(--u));
+  color: var(--c-paper3);
+}
+
+.campaignNote {
+  color: var(--c-muted);
+  font-size: var(--fs-8);
+  margin-bottom: calc(6 * var(--u));
+}
+
+.stageList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(2 * var(--u));
+}
+
+.stageRow {
+  display: grid;
+  grid-template-columns: calc(16 * var(--u)) 1fr auto;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: calc(3 * var(--u)) calc(4 * var(--u));
+  border: var(--bw-2) solid var(--c-line);
+  background: rgba(232, 224, 204, 0.04);
+  color: var(--c-paper2);
+  font-size: var(--fs-8);
+}
+
+.stageRow[data-current='true'] {
+  border-color: var(--c-yellow);
+  background: rgba(217, 164, 65, 0.12);
+}
+
+.stageNo {
+  color: var(--c-yellow);
+  font-family: var(--font-8);
+}
+
+.stageMeta {
+  color: var(--c-muted);
+  font-size: var(--fs-8);
+}
+
+/* ---------- 对局 ---------- */
+.battle {
+  position: absolute;
+  inset: 0;
+  background: var(--c-void);
+  overflow: hidden;
+}
+
+.battleBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  opacity: 0.5;
+  filter: saturate(0.72) brightness(0.7);
+}
+
+.battleScan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0 calc(1 * var(--u)),
+    transparent calc(1 * var(--u)) calc(4 * var(--u))
+  );
+}
+
+/* 她的血条：左上 */
+.herHud {
+  position: absolute;
+  left: calc(240 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(180 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(1 * var(--u));
+}
+
+.herName {
+  color: var(--c-paper3);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  letter-spacing: 0.06em;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  height: calc(8 * var(--u));
+}
+
+.barLabel {
+  width: calc(18 * var(--u));
+  color: var(--c-muted);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+.bar {
+  flex: 1;
+  height: calc(4 * var(--u));
+  background: rgba(232, 224, 204, 0.16);
+  border: calc(1 * var(--u)) solid rgba(11, 10, 16, 0.8);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  transition: width 240ms steps(4, end);
+}
+
+.barPhys > span { background: var(--c-red); }
+.barMental > span { background: var(--c-blue2); }
+
+.barNum {
+  width: calc(16 * var(--u));
+  text-align: right;
+  color: var(--c-muted);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+}
+
+/* 她的头像：右上 */
+.herAvatar {
+  position: absolute;
+  right: calc(6 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border: var(--bw-2) solid var(--c-paper3);
+  background: rgba(7, 7, 12, 0.8);
+  overflow: hidden;
+}
+
+.herAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  image-rendering: pixelated;
+}
+
+/* 对白：左上血条下方 */
+.dialogue {
+  position: absolute;
+  left: calc(6 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(226 * var(--u));
+  min-height: calc(38 * var(--u));
+  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  border-left: calc(2 * var(--u)) solid var(--c-yellow);
+  background: rgba(7, 7, 12, 0.62);
+}
+
+.dialogueWho {
+  display: block;
+  color: var(--c-yellow);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  letter-spacing: 0.08em;
+}
+
+.dialogueText {
+  margin: calc(1 * var(--u)) 0 0;
+  color: var(--c-paper2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+.dialogue[data-who='me'] {
+  border-left-color: var(--c-blue2);
+}
+
+.dialogue[data-who='me'] .dialogueWho {
+  color: var(--c-sky);
+}
+
+/* 桌子：正中 */
+.tableZone {
+  position: absolute;
+  left: calc(120 * var(--u));
+  top: calc(66 * var(--u));
+  width: calc(240 * var(--u));
+  height: calc(120 * var(--u));
+}
+
+.tableImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.plate {
+  position: absolute;
+  top: calc(30 * var(--u));
+  filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) 0 rgba(0, 0, 0, 0.45));
+  width: calc(56 * var(--u));
+  height: calc(40 * var(--u));
+  image-rendering: pixelated;
+}
+
+.capsule {
+  position: absolute;
+  width: calc(32 * var(--u));
+  height: calc(16 * var(--u));
+  image-rendering: pixelated;
+  opacity: 1;
+  z-index: 2;
+  filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 rgba(0, 0, 0, 0.55));
+  transition:
+    left 480ms cubic-bezier(0.3, 1.32, 0.52, 1),
+    top 480ms cubic-bezier(0.3, 1.32, 0.52, 1),
+    transform 380ms cubic-bezier(0.3, 1.32, 0.52, 1),
+    opacity 260ms steps(3, end);
+}
+
+.tableZone[data-phase='gather'] .capsule {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+.capsule[data-taken='player'] {
+  transform: translate(calc(-80 * var(--u)), calc(82 * var(--u))) scale(0.5) rotate(-16deg);
+  opacity: 0;
+}
+
+.capsule[data-taken='her'] {
+  transform: translate(calc(150 * var(--u)), calc(-118 * var(--u))) scale(0.5) rotate(14deg);
+  opacity: 0;
+}
+
+.nameCard {
+  position: absolute;
+  width: calc(56 * var(--u));
+  opacity: 0;
+  padding: calc(1 * var(--u)) 0;
+  border: calc(1 * var(--u)) solid rgba(217, 164, 65, 0.6);
+  background: rgba(7, 7, 12, 0.86);
+  color: var(--c-yellow2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.nameCard[data-visible='true'] {
+  animation: nameIn 360ms steps(4, end) both;
+  opacity: 1;
+}
+
+.nameCard[data-visible='false'] {
+  opacity: 0;
+  transition: opacity 300ms steps(3, end);
+}
+
+@keyframes nameIn {
+  from { opacity: 0; transform: translateY(calc(4 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 左右感受面板 */
+.sidePanel {
+  position: absolute;
+  top: calc(72 * var(--u));
+  width: calc(104 * var(--u));
+  min-height: calc(92 * var(--u));
+  padding: calc(3 * var(--u));
+  border: calc(1 * var(--u)) solid rgba(232, 224, 204, 0.24);
+  background: rgba(7, 7, 12, 0.62);
+}
+
+.leftPanel { left: calc(6 * var(--u)); }
+.rightPanel { right: calc(6 * var(--u)); }
+
+.panelTitle {
+  display: block;
+  white-space: nowrap;
+  margin-bottom: calc(2 * var(--u));
+  color: var(--c-yellow);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  letter-spacing: 0.1em;
+}
+
+.panelText {
+  margin: 0;
+  max-height: calc(24 * var(--u));
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--c-paper2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+/* 我的血条：左下 */
+.myHud {
+  position: absolute;
+  left: calc(6 * var(--u));
+  bottom: calc(10 * var(--u));
+  width: calc(150 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+}
+
+/* 道具：右下 */
+.items {
+  position: absolute;
+  right: calc(6 * var(--u));
+  bottom: calc(10 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  align-items: flex-end;
+}
+
+.itemSlots {
+  display: flex;
+  gap: calc(2 * var(--u));
+}
+
+.itemSlot {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0;
+  cursor: pointer;
+  border: var(--bw-2) solid var(--c-line);
+  background: rgba(7, 7, 12, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.itemSlot img {
+  width: 72%;
+  height: 72%;
+  filter: brightness(1.25) contrast(1.05);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* 底部条 */
+
+.roundTag {
+  position: absolute;
+  left: 50%;
+  top: calc(46 * var(--u));
+  transform: translateX(-50%);
+  color: var(--c-sky);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  letter-spacing: 0.08em;
+}
+
+
+@keyframes capsuleDeal {
+  from { opacity: 0; transform: translateY(calc(-14 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 动效 ---------- */
+@keyframes coverZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@keyframes copyIn {
+  from { opacity: 0; transform: translateY(calc(6 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateX(calc(-8 * var(--u))); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 900; }
+  60% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -900; }
+}
+
+@keyframes pillIn {
+  from { opacity: 0; transform: translateY(calc(4 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes symptomIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverBg,
+  .coverCopy,
+  .title,
+  .ecgPath,
+  .pill,
+  .symptom {
+    animation: none;
+  }
+}
+
+.takeLabel {
+  position: absolute;
+  padding: calc(1 * var(--u)) calc(3 * var(--u));
+  border: calc(1 * var(--u)) solid var(--c-yellow);
+  background: rgba(7, 7, 12, 0.85);
+  color: var(--c-yellow2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  animation: takeIn 260ms steps(3, end) both;
+  z-index: 4;
+}
+
+.takeLabel[data-side='player'] {
+  left: calc(60 * var(--u));
+  bottom: calc(52 * var(--u));
+}
+
+.takeLabel[data-side='her'] {
+  right: calc(58 * var(--u));
+  top: calc(70 * var(--u));
+}
+
+@keyframes takeIn {
+  from { opacity: 0; transform: translateY(calc(3 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.itemUses {
+  display: block;
+  white-space: nowrap;
+  margin-top: calc(1 * var(--u));
+  color: var(--c-yellow2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+}
+
+/* ---------- 道具对话框 ---------- */
+.itemDialog {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+}
+
+.dialogBackdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(5, 5, 10, 0.6);
+  cursor: pointer;
+  z-index: 0;
+}
+
+.dialogBox {
+  position: relative;
+  z-index: 1;
+  width: calc(232 * var(--u));
+  padding: calc(6 * var(--u)) calc(7 * var(--u));
+  border: var(--bw-2) solid var(--c-paper3);
+  background: rgba(11, 10, 16, 0.96);
+  box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 rgba(0, 0, 0, 0.6);
+}
+
+.dialogTitle {
+  display: block;
+  color: var(--c-yellow2);
+  font-family: var(--font-10);
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  letter-spacing: 0.06em;
+}
+
+.dialogText {
+  margin: calc(3 * var(--u)) 0 calc(5 * var(--u));
+  color: var(--c-paper2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(3 * var(--u));
+}
+
+.dialogPrimary {
+  min-height: calc(18 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border: var(--bw-2) solid var(--c-ink);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  cursor: pointer;
+}
+
+.dialogPrimary:disabled {
+  background: var(--c-paper2);
+  color: var(--c-muted);
+  cursor: default;
+}
+
+.dialogGhost {
+  min-height: calc(18 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  border: var(--bw-2) solid rgba(232, 224, 204, 0.4);
+  background: transparent;
+  color: var(--c-paper2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  cursor: pointer;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(36 * var(--u));
+  transform: translateX(-50%);
+  padding: calc(1 * var(--u)) calc(4 * var(--u));
+  border: calc(1 * var(--u)) solid var(--c-yellow);
+  background: rgba(7, 7, 12, 0.9);
+  color: var(--c-yellow2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  z-index: 13;
+  animation: takeIn 200ms steps(3, end) both;
+}
+
+/* ---------- 中毒滤镜 ---------- */
+.fxLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms steps(4, end);
+}
+
+.battle[data-fx='serotonin'] .fxLayer {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(217, 164, 65, 0.22), transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(166, 43, 32, 0.18), transparent 60%);
+  animation: fxHeat 2.4s steps(9, end) infinite;
+  mix-blend-mode: screen;
+}
+
+.battle[data-fx='serotonin'] .battleBg {
+  filter: saturate(1.5) sepia(0.22) brightness(1.08) contrast(1.05);
+}
+
+.battle[data-fx='opioid'] .fxLayer {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.78) 100%);
+  animation: fxBreath 3.2s steps(8, end) infinite;
+}
+
+.battle[data-fx='opioid'] .battleBg {
+  filter: brightness(0.62) saturate(0.55) contrast(1.12);
+}
+
+.battle[data-fx='dissociation'] .fxLayer {
+  opacity: 1;
+  background:
+    linear-gradient(90deg, rgba(74, 111, 165, 0.25), transparent 40%),
+    linear-gradient(270deg, rgba(217, 143, 155, 0.22), transparent 45%);
+  animation: fxSplit 1.8s steps(6, end) infinite;
+  mix-blend-mode: screen;
+}
+
+.battle[data-fx='dissociation'] .battleBg {
+  filter: hue-rotate(10deg) saturate(1.4) contrast(1.08);
+}
+
+.battle[data-fx='dissociation'] .tableZone {
+  animation: tableSway 1.6s steps(8, end) infinite;
+}
+
+.battle[data-fx='gaba'] .fxLayer {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 60%, transparent 30%, rgba(0, 0, 0, 0.9) 100%);
+  animation: fxFade 2.8s steps(7, end) infinite;
+}
+
+.battle[data-fx='gaba'] .battleBg {
+  filter: blur(0.8px) brightness(0.72) saturate(0.7);
+}
+
+.battle[data-fx='noradrenaline'] .fxLayer {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 46%, rgba(166, 43, 32, 0.4) 100%);
+  animation: fxFlash 700ms steps(4, end) infinite;
+}
+
+.battle[data-fx='noradrenaline'] .battleBg {
+  filter: contrast(1.35) saturate(1.45) brightness(1.05);
+}
+
+.battle[data-fx='dopamine'] .fxLayer {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(0deg, rgba(240, 200, 102, 0.06) 0 2px, transparent 2px 6px);
+  animation: fxSparkle 1.2s steps(5, end) infinite;
+  mix-blend-mode: screen;
+}
+
+.battle[data-fx='dopamine'] .battleBg {
+  filter: saturate(1.7) hue-rotate(-8deg) brightness(1.1);
+}
+
+.battle[data-shake='true'] {
+  animation: screenShake 240ms steps(4, end);
+}
+
+@keyframes fxHeat {
+  0%, 100% { opacity: 0.7; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(calc(-1 * var(--u))); }
+}
+
+@keyframes fxBreath {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes fxSplit {
+  0% { transform: translateX(0); opacity: 0.7; }
+  25% { transform: translateX(calc(-2 * var(--u))); opacity: 0.9; }
+  50% { transform: translateX(0); opacity: 0.75; }
+  75% { transform: translateX(calc(2 * var(--u))); opacity: 0.9; }
+  100% { transform: translateX(0); opacity: 0.7; }
+}
+
+@keyframes fxSway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(calc(1 * var(--u))) rotate(0.3deg); }
+}
+
+@keyframes tableSway {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(calc(-1 * var(--u)), 0) rotate(-0.25deg); }
+  75% { transform: translate(calc(1 * var(--u)), 0) rotate(0.25deg); }
+}
+
+@keyframes fxFade {
+  0%, 100% { opacity: 0.55; }
+  45% { opacity: 0.9; }
+}
+
+@keyframes fxFlash {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes fxSparkle {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 0.8; transform: translateY(calc(-2 * var(--u))); }
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(calc(-2 * var(--u)), calc(1 * var(--u))); }
+  50% { transform: translate(calc(2 * var(--u)), calc(-1 * var(--u))); }
+  75% { transform: translate(calc(-1 * var(--u)), calc(-1 * var(--u))); }
+}
+
+/* ---------- 对话框开合 ---------- */
+.itemDialog {
+  animation: dialogBackdropIn 200ms steps(4, end) both;
+}
+
+.itemDialog[data-closing='true'] {
+  animation: dialogBackdropOut 190ms steps(4, end) both;
+}
+
+.dialogBox {
+  animation: dialogIn 240ms steps(6, end) both;
+}
+
+.dialogBox[data-closing='true'] {
+  animation: dialogOut 190ms steps(4, end) both;
+}
+
+@keyframes dialogBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialogBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(calc(6 * var(--u))) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dialogOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(calc(4 * var(--u))) scale(0.94); }
+}
+
+/* ---------- 道具与胶囊微交互 ---------- */
+.itemSlot {
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end);
+}
+
+.itemSlot:hover {
+  transform: translateY(calc(-1 * var(--u)));
+  box-shadow: 0 0 0 calc(1 * var(--u)) var(--c-yellow);
+}
+
+.itemSlot:active {
+  transform: translateY(calc(1 * var(--u)));
+  box-shadow: none;
+}
+
+.itemSlot:focus-visible {
+  outline: calc(1 * var(--u)) solid var(--c-yellow);
+  outline-offset: calc(1 * var(--u));
+}
+
+.tableZone[data-phase='gather'] .capsule {
+  filter:
+    drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 calc(3 * var(--u)) rgba(217, 164, 65, 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fxLayer,
+  .battleBg,
+  .tableZone,
+  .itemDialog,
+  .dialogBox {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 更强的中毒动效层 */
+.battle[data-fx='serotonin'] .tableZone {
+  animation: heatShimmer 2s steps(6, end) infinite;
+}
+
+.battle[data-fx='opioid'] .battleBg {
+  animation: opioidPulse 3.4s steps(8, end) infinite;
+}
+
+.battle[data-fx='gaba'] .battleBg {
+  animation: gabaBlur 2.8s steps(7, end) infinite;
+}
+
+.battle[data-fx='noradrenaline'] .battleBg {
+  animation: noradrenalineShake 900ms steps(5, end) infinite;
+}
+
+.battle[data-fx='dopamine'] .tableZone {
+  animation: dopamineJitter 700ms steps(4, end) infinite;
+}
+
+@keyframes heatShimmer {
+  0%, 100% { transform: translateY(0); }
+  33% { transform: translateY(calc(-1 * var(--u))); }
+  66% { transform: translateY(calc(1 * var(--u))); }
+}
+
+@keyframes opioidPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.02); opacity: 0.44; }
+}
+
+@keyframes gabaBlur {
+  0%, 100% { filter: blur(0.4px) brightness(0.74) saturate(0.7); }
+  50% { filter: blur(1.4px) brightness(0.58) saturate(0.55); }
+}
+
+@keyframes noradrenalineShake {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(calc(1 * var(--u)), calc(-1 * var(--u))); }
+  70% { transform: translate(calc(-1 * var(--u)), calc(1 * var(--u))); }
+}
+
+@keyframes dopamineJitter {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(calc(2 * var(--u))); }
+}
+
+.fxTag {
+  position: absolute;
+  left: 50%;
+  top: calc(58 * var(--u));
+  transform: translateX(-50%);
+  padding: calc(1 * var(--u)) calc(3 * var(--u));
+  border: calc(1 * var(--u)) solid currentColor;
+  background: rgba(7, 7, 12, 0.78);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  letter-spacing: 0.12em;
+  animation: fxTagPulse 900ms steps(2, end) infinite;
+  z-index: 3;
+}
+
+.fxTag[data-fx='serotonin'] { color: var(--c-yellow); }
+.fxTag[data-fx='opioid'] { color: var(--c-sky); }
+.fxTag[data-fx='dissociation'] { color: var(--c-blue2); }
+.fxTag[data-fx='gaba'] { color: var(--c-muted); }
+.fxTag[data-fx='noradrenaline'] { color: var(--c-red); }
+.fxTag[data-fx='dopamine'] { color: var(--c-yellow2); }
+
+@keyframes fxTagPulse {
+  50% { opacity: 0.45; }
+}
+
+/* ---------- 轨道与可玩状态 ---------- */
+.sidePanel {
+  height: calc(118 * var(--u));
+  overflow: hidden;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1 * var(--u));
+  margin-top: calc(2 * var(--u));
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+}
+
+.trackLabel {
+  width: calc(20 * var(--u));
+  color: var(--c-muted);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  white-space: nowrap;
+}
+
+.pips {
+  display: flex;
+  gap: calc(0.5 * var(--u));
+  flex: 1;
+}
+
+.pip {
+  flex: 1;
+  height: calc(3 * var(--u));
+  background: rgba(232, 224, 204, 0.14);
+}
+
+.pip[data-on='true'] {
+  background: var(--c-yellow);
+}
+
+.capsule {
+  cursor: pointer;
+}
+
+.tableZone[data-phase='select'] .capsule:hover {
+  filter:
+    drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 calc(3 * var(--u)) rgba(217, 164, 65, 0.75));
+  transform: translateY(calc(-1 * var(--u)));
+}
+
+.shuffleTag {
+  position: absolute;
+  left: 50%;
+  top: calc(58 * var(--u));
+  transform: translateX(-50%);
+  padding: calc(1 * var(--u)) calc(3 * var(--u));
+  border: calc(1 * var(--u)) solid var(--c-yellow);
+  background: rgba(7, 7, 12, 0.8);
+  color: var(--c-yellow2);
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  letter-spacing: 0.14em;
+  z-index: 3;
+  animation: fxTagPulse 600ms steps(2, end) infinite;
+}
+
+.tableZone[data-phase='shuffle'] .capsule {
+  filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(217, 164, 65, 0.55));
+}
+
+.tableZone[data-phase='gather'] .capsule,
+.tableZone[data-phase='scatter'] .capsule {
+  transition-duration: 620ms;
+}
+
+
+
+.trackRow[data-zone='low'] .trackLabel {
+  color: var(--c-blue2);
+}
+
+.trackRow[data-zone='low'] .pip[data-on='true'] {
+  background: var(--c-blue2);
+}
+
+.trackRow[data-zone='high'] .trackLabel {
+  color: var(--c-yellow2);
+}
+
+.trackRow[data-zone='high'] .pip[data-on='true'] {
+  background: var(--c-yellow2);
+  animation: pipPulse 900ms steps(2, end) infinite;
+}
+
+@keyframes pipPulse {
+  50% { opacity: 0.55; }
+}
+
+.zoneWarn {
+  display: block;
+  margin-top: calc(1 * var(--u));
+  font-family: var(--font-8);
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  white-space: normal;
+}
+
+.zoneWarn[data-kind='low'] { color: var(--c-sky); }
+.zoneWarn[data-kind='high'] { color: var(--c-yellow2); }
+
+.trackList[data-side='dealer'] .pip[data-on='true'] {
+  background: var(--c-rose);
+}
+
+.trackList[data-side='dealer'] .trackRow[data-zone='low'] .pip[data-on='true'] {
+  background: var(--c-blue2);
+}
+
+.trackList[data-side='dealer'] .trackRow[data-zone='high'] .pip[data-on='true'] {
+  background: var(--c-yellow2);
+}

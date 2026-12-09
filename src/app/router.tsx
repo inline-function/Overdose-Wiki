@@ -87,10 +87,27 @@ const DlcStoryPage = lazy(() =>
 const DlcCoverPage = lazy(() =>
   import('../pages/DlcCoverPage').then((module) => ({ default: module.DlcCoverPage })),
 );
+const Dlc2CoverPage = lazy(() =>
+  import('../pages/Dlc2CoverPage').then((module) => ({ default: module.Dlc2CoverPage })),
+);
+const Dlc2CampaignPage = lazy(() =>
+  import('../pages/Dlc2CampaignPage').then((module) => ({ default: module.Dlc2CampaignPage })),
+);
+const Dlc2BattlePage = lazy(() =>
+  import('../pages/Dlc2BattlePage').then((module) => ({ default: module.Dlc2BattlePage })),
+);
 
 function DlcGuard({ children }: { children: ReactNode }) {
   const save = useGameStore((state) => state.save);
   if (!save.completedScenes.includes('ch01.s14')) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
+function Dlc2Guard({ children }: { children: ReactNode }) {
+  const save = useGameStore((state) => state.save);
+  if (!import.meta.env.DEV && !save.completedScenes.includes('ch01.s14')) {
+    return <Navigate to="/" replace />;
+  }
   return <>{children}</>;
 }
 
@@ -158,6 +175,9 @@ export const router = createHashRouter([
       { path: 'analysis/:caseId', element: <AnalysisCasePage /> },
       { path: 'docs', element: <DocsPage /> },
       { path: 'chapters', element: <ChaptersPage /> },
+      { path: 'dlc2/cover', element: <Dlc2Guard><Dlc2CoverPage /></Dlc2Guard> },
+      { path: 'dlc2', element: <Dlc2Guard><Dlc2CampaignPage /></Dlc2Guard> },
+      { path: 'dlc2/battle', element: <Dlc2Guard><Dlc2BattlePage /></Dlc2Guard> },
       { path: 'dlc/cover', element: <DlcGuard><DlcCoverPage /></DlcGuard> },
       { path: 'dlc', element: <DlcGuard><DlcCampaignPage /></DlcGuard> },
       { path: 'dlc/battle', element: <DlcGuard><DlcBattlePage /></DlcGuard> },

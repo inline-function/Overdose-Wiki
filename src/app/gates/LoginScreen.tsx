@@ -7,6 +7,7 @@ import { useGameStore } from '../../game/store';
 import { gateAudio } from '../../audio/gateAudio';
 import { CONSENT_VERSION } from '../../game/types';
 import { useLocale, useT } from '../../i18n';
+import { useFullscreen } from '../../game/scale';
 import {
   PASSWORD_TYPED,
   USERNAME_TYPED,
@@ -25,6 +26,7 @@ export function LoginScreen() {
   const location = useLocation();
   const t = useT();
   const locale = useLocale();
+  const { fullscreen, toggle: toggleFullscreen } = useFullscreen();
   const setSettings = useGameStore((state) => state.setSettings);
   const session = useSessionStore((state) => state.session);
   const consentVersion = useGameStore((state) => state.save.consent.version);
@@ -249,6 +251,16 @@ export function LoginScreen() {
               onClick={() => setSettings({ lang: locale === 'zh' ? 'en' : 'zh' })}
             >
               {t('gate.switchLanguage')}
+            </button>
+            <button
+              type="button"
+              className={g.fsButton}
+              data-on={fullscreen}
+              aria-pressed={fullscreen}
+              aria-label={fullscreen ? t('gate.exitFullscreen') : t('gate.fullscreen')}
+              onClick={toggleFullscreen}
+            >
+              <span aria-hidden="true">{fullscreen ? '⤢' : '⛶'}</span>
             </button>
             {status === 'success' && <span className={g.loginStamp}>{t('gate.entered')}</span>}
           </div>

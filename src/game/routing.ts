@@ -59,6 +59,7 @@ export function modeForPath(pathname: string): 'consent' | 'battle' | 'wiki' | '
   if (pathname === '/consent') return 'consent';
   if (pathname.startsWith('/battle/')) return 'battle';
   if (pathname === '/dlc' || pathname.startsWith('/dlc/')) return 'battle';
+  if (pathname === '/dlc2' || pathname.startsWith('/dlc2/')) return 'battle';
   if (pathname === '/afterstory' || pathname.startsWith('/afterstory/')) return 'afterstory';
   return 'wiki';
 }

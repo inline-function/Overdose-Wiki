@@ -5,6 +5,7 @@ import { useSessionStore } from '../game/sessionStore';
 import { useConsentStore } from '../game/consentStore';
 import type { ScaleSetting, Settings } from '../game/types';
 import { useT } from '../i18n';
+import { useFullscreen } from '../game/scale';
 import p from './pages.module.css';
 
 export function SettingsPage() {
@@ -23,6 +24,7 @@ export function SettingsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const settings = save.settings;
+  const { fullscreen, toggle: toggleFullscreen } = useFullscreen();
 
   async function onFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -55,6 +57,17 @@ export function SettingsPage() {
               })
             }
           />
+        </Row>
+
+        <Row label={tr('settings.fullscreen')} hint={tr('settings.fullscreenHint')}>
+          <button
+            type="button"
+            className={p.segButton}
+            aria-pressed={fullscreen}
+            onClick={toggleFullscreen}
+          >
+            {fullscreen ? tr('settings.fullscreenExit') : tr('settings.fullscreenEnter')}
+          </button>
         </Row>
 
         <Row label={tr('settings.font')} hint={tr('settings.fontHint')}>

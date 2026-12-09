@@ -83,6 +83,10 @@
   grid-template-rows: calc(16 * var(--u)) calc(250 * var(--u));
 }
 
+.window[data-address="off"] {
+  grid-template-rows: calc(16 * var(--u)) calc(250 * var(--u));
+}
+
 .titlebar {
   display: flex;
   align-items: center;
@@ -106,11 +110,23 @@
   width: calc(10 * var(--u));
   height: calc(10 * var(--u));
   border: calc(1 * var(--u)) solid var(--c-paper);
+  background: transparent;
   color: var(--c-paper);
   font-size: var(--fs-8);
   font-family: var(--font-8);
   line-height: calc(8 * var(--u));
   text-align: center;
+  cursor: pointer;
+}
+
+.titleButton[data-on='true'] {
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+
+.titleButton:focus-visible {
+  outline: calc(1 * var(--u)) solid var(--c-yellow);
+  outline-offset: calc(1 * var(--u));
 }
 
 .addressBar {

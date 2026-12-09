@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { fakeUrl } from '../../game/routing';
 import { useT } from '../../i18n';
+import { useFullscreen } from '../../game/scale';
 import { DEFAULT_STATUS, useGameStore } from '../../game/store';
 import styles from './WikiWindow.module.css';
 
@@ -70,7 +71,7 @@ export function WikiWindow({ mode, showAddress, showStatus, children }: Props) {
   }
 
   return (
-    <div className={styles.window} data-mode={mode}>
+    <div className={styles.window} data-mode={mode} data-address={showAddress ? 'on' : 'off'}>
       <TitleBar />
       {showAddress && <AddressBar />}
       <div className={styles.content} data-mode={mode}>
@@ -102,23 +103,64 @@ export function WikiWindow({ mode, showAddress, showStatus, children }: Props) {
 
 function TitleBar() {
   const tr = useT();
+  const location = useLocation();
+  const navigate = useNavigate();
   const setStatus = useGameStore((state) => state.setStatus);
+  const { fullscreen, toggle } = useFullscreen();
+  const lock = () => setStatus(tr('shell.windowLocked'));
+  const isDlc2 = location.pathname.startsWith('/dlc2');
+  const close = () => {
+    if (!isDlc2) {
+      lock();
+      return;
+    }
+    if (location.pathname.startsWith('/dlc2/battle')) navigate('/dlc2');
+    else navigate('/');
+  };
   return (
     <header className={styles.titlebar}>
       <span>ODW // Overdose Wiki</span>
-      <span className={styles.titleButtons} aria-hidden="true">
-        {['–', '□', '×'].map((label) => (
+      <span className={styles.titleButtons}>
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          className={styles.titleButton}
+          onClick={lock}
+        >
+          –
+        </button>
+        <button
+          type="button"
+          className={styles.titleButton}
+          data-on={fullscreen}
+          aria-pressed={fullscreen}
+          aria-label={tr(fullscreen ? 'shell.exitFullscreen' : 'shell.fullscreen')}
+          title={tr(fullscreen ? 'shell.exitFullscreen' : 'shell.fullscreen')}
+          onClick={toggle}
+        >
+          □
+        </button>
+        {isDlc2 ? (
           <button
-            key={label}
+            type="button"
+            className={styles.titleButton}
+            aria-label={tr('dlc2.back')}
+            onClick={close}
+          >
+            ×
+          </button>
+        ) : (
+          <button
             type="button"
             tabIndex={-1}
             aria-hidden="true"
             className={styles.titleButton}
-            onClick={() => setStatus(tr('shell.windowLocked'))}
+            onClick={lock}
           >
-            {label}
+            ×
           </button>
-        ))}
+        )}
       </span>
     </header>
   );

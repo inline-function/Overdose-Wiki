@@ -1017,6 +1017,37 @@
   outline-offset: calc(1 * var(--u));
 }
 
+.fsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(22 * var(--u));
+  min-height: calc(22 * var(--u));
+  padding: 0 calc(2 * var(--u));
+  border: var(--bw-2) solid var(--c-ink);
+  background: var(--c-paper3);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-8);
+  font-size: var(--fs-10);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fsButton[data-on='true'] {
+  background: var(--c-yellow);
+}
+
+.fsButton:active {
+  transform: translate(calc(1 * var(--u)), calc(1 * var(--u)));
+  box-shadow: none;
+}
+
+.fsButton:focus-visible {
+  outline: var(--bw-2) solid var(--c-red);
+  outline-offset: calc(1 * var(--u));
+}
+
 .loginStamp {
   border: var(--bw-2) solid var(--c-red);
   color: var(--c-red);

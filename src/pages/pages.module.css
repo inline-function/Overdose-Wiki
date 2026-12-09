@@ -2801,3 +2801,110 @@
   outline: calc(2 * var(--u)) solid var(--c-yellow2);
   outline-offset: calc(1 * var(--u));
 }
+
+/* ---------- DLC2 主页入口 ---------- */
+.homeMainRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+}
+
+.homeMainRow .homeCard {
+  min-height: calc(52 * var(--u));
+  padding: calc(5 * var(--u)) calc(4 * var(--u));
+  overflow: hidden;
+}
+
+.homeMainRow .homeCardTitle {
+  font-size: calc(11 * var(--u));
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.homeMainRow .homeCardMeta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+.homeDlc2Card {
+  position: relative;
+  width: 100%;
+  min-height: calc(52 * var(--u));
+  justify-content: flex-end;
+  padding: calc(5 * var(--u)) calc(4 * var(--u));
+  gap: calc(1 * var(--u));
+  background-color: var(--c-void);
+  background-size: cover;
+  background-position: 68% 62%;
+  image-rendering: pixelated;
+  color: var(--c-paper3);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.homeDlc2Card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 10, 16, 0.1) 0%, rgba(11, 10, 16, 0.82) 100%),
+    linear-gradient(90deg, rgba(11, 10, 16, 0.45) 0%, rgba(11, 10, 16, 0.05) 100%);
+}
+
+.homeDlc2Card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0 calc(1 * var(--u)),
+    transparent calc(1 * var(--u)) calc(4 * var(--u))
+  );
+  opacity: 0.5;
+}
+
+.homeDlc2Card .homeCardKicker {
+  color: var(--c-yellow);
+}
+
+.homeDlc2Card .homeCardTitle {
+  color: var(--c-paper3);
+  font-size: calc(10 * var(--u));
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.homeDlc2Card .homeCardMeta {
+  color: var(--c-sky);
+  white-space: normal;
+  font-size: var(--fs-8);
+  line-height: var(--lh-8);
+}
+
+.homeDlc2Card:hover {
+  background-color: var(--c-ink);
+}
+
+.homeDlc2Card:hover::before {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 10, 16, 0.88) 0%,
+    rgba(11, 10, 16, 0.6) 46%,
+    rgba(11, 10, 16, 0.1) 100%
+  );
+}
+
+.homeDlc2Card[data-locked='true'] {
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+.homeDlc2Card:focus-visible {
+  outline: var(--bw-2) solid var(--c-yellow);
+  outline-offset: calc(1 * var(--u));
+}

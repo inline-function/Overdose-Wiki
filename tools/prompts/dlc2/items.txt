@@ -1,0 +1,1 @@
+16-bit pixel art icon sheet, 4 by 2 grid of medical items: digital thermometer, blood pressure cuff, stethoscope, small handheld analyzer, penlight, ECG monitor, glucose meter, restraint strap, each icon centered in its own cell, thick dark outline, flat pixel shading, limited palette, solid magenta background #ff00ff, no text, no letters

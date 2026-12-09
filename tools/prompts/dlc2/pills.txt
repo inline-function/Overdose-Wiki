@@ -1,0 +1,1 @@
+16-bit pixel art sprite sheet, 3 by 3 grid of individual pills, three shapes (round white tablet, two-tone capsule, sugar-coated round pill), three colors (white, pale blue, amber), each pill centered in its own cell, thick 2px dark outline, flat pixel shading, solid magenta background #ff00ff, no text, no letters

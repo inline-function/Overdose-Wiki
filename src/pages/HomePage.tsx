@@ -38,7 +38,7 @@ export function HomePage() {
   const readCount = save.read[report.id]?.length ?? 0;
   const progress = save.completedScenes.length > 0 ? '42%' : '0%';
   const [dlcShake, setDlcShake] = useState(false);
-  const dlcUnlocked = save.completedScenes.includes('ch01.s14');
+  const dlcUnlocked = save.completedScenes.includes('ch01.s14') || import.meta.env.DEV;
   const mainComplete = isMainComplete(save);
   const manifesto = locale === 'en' ? manifestoEn : manifestoZh;
   const manifestoLines = manifesto.trim().split(/\r?\n/).filter(Boolean);
@@ -105,11 +105,44 @@ export function HomePage() {
         </section>
 
         <div className={p.homeCards}>
-          <Link className={p.homeCard} to="/chapters">
-            <span className={p.homeCardKicker}>{tr('home.mainKicker')}</span>
-            <span className={p.homeCardTitle}>ch01–04</span>
-            <span className={p.homeCardMeta}>{tr('home.mainMeta')}</span>
-          </Link>
+          <div className={p.homeMainRow}>
+            <Link className={p.homeCard} to="/chapters">
+              <span className={p.homeCardKicker}>{tr('home.mainKicker')}</span>
+              <span className={p.homeCardTitle}>ch01–04</span>
+              <span className={p.homeCardMeta}>{tr('home.mainMetaShort')}</span>
+            </Link>
+  {dlcUnlocked ? (
+              <Link
+                className={`${p.homeCard} ${p.homeDlc2Card}`}
+                to="/dlc2/cover"
+                aria-label={tr('dlc2.homeAria')}
+                style={{
+                  backgroundImage: `url(${import.meta.env.BASE_URL}assets/dlc/dlc2_card.png)`,
+                }}
+              >
+                <span className={p.homeCardKicker}>{tr('dlc2.kicker')}</span>
+                <span className={p.homeCardTitle}>{tr('dlc2.title')}</span>
+                <span className={p.homeCardMeta}>{tr('dlc2.metaShort')}</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className={`${p.homeCard} ${p.homeDlc2Card} ${dlcShake ? p.homeCardShake : ''}`}
+                aria-label={tr('dlc2.homeAria')}
+                data-locked="true"
+                title={tr('home.dlcLockedTitle')}
+                onClick={() => setDlcShake(true)}
+                onAnimationEnd={() => setDlcShake(false)}
+                style={{
+                  backgroundImage: `url(${import.meta.env.BASE_URL}assets/dlc/dlc2_card.png)`,
+                }}
+              >
+                <span className={p.homeCardKicker}>{tr('dlc2.kicker')}</span>
+                <span className={p.homeCardTitle}>{tr('dlc2.title')}</span>
+                <span className={p.homeCardMeta}>{tr('dlc2.metaShort')}</span>
+              </button>
+            )}
+          </div>
           <div className={p.homeDlcRow}>
             {dlcUnlocked ? (
               <Link

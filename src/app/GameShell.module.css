@@ -56,3 +56,11 @@
   line-height: var(--lh-8);
   pointer-events: none;
 }
+
+/* 触屏「页面内沉浸模式」：绕开系统全屏，避免浏览器接管边缘手势 */
+:global(html[data-immersive='true']),
+:global(html[data-immersive='true']) body {
+  overflow: hidden;
+  background: var(--c-void);
+  overscroll-behavior: none;
+}

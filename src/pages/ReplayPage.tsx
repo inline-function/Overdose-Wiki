@@ -339,6 +339,7 @@ function ScenePlayer({
   const [chosen, setChosen] = useState<string | null>(null);
   const beat = scene.beats[beatIndex];
   const beatSpeaker = (beat as { speaker?: string } | undefined)?.speaker;
+  const displaySpeaker = getLocale() === 'en' ? localizeName(beatSpeaker) : beatSpeaker;
   const speaker = propFor(beatSpeaker) ? beatSpeaker : scene.stage.bust?.speaker;
   const propId = propFor(speaker);
   const mood = propId ? propMood(propId, scene.stage.bust?.expr) : 'calm';
@@ -841,11 +842,7 @@ function ScenePlayer({
                 {iconSrc ? (
                   <img className={p.speakerIcon} src={iconSrc} alt="" aria-hidden="true" />
                 ) : null}
-                {localizeName(
-                  beat?.type === 'dialogue'
-                    ? beat.speaker
-                    : (beat as { speaker?: string })?.speaker,
-                ) ?? tr('replay.archive')}
+                {displaySpeaker ?? tr('replay.archive')}
               </span>
             )}
             {beat?.type === 'quote' && beat.source && (

@@ -16,10 +16,7 @@ body {
   color: var(--c-paper);
   font-family: var(--font-pixel);
   font-size: var(--fs-10);
-  font-family: var(--font-10);
   line-height: var(--lh-10);
-  font-smooth: never;
-  -webkit-font-smoothing: none;
   overflow: hidden;
 }
 

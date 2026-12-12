@@ -34,7 +34,7 @@ npm run build:private  # 带主线内容的 demo（当前公开部署使用这�
 - 章节、报告、复演、档案、效果、药箱、历史、讨论、afterstory 与聊天式番外有基础页面；DLC、支线、战斗未接入。
 - 章节/报告/效果按需加载；章节/报告/散页解锁门槛；音频管理器、BGM/SFX、弹层焦点陷阱、报告段切换、字体+/高对比、480/960/1440 视觉回归。
 - 战斗系统没有实现，只把旧代码归档到 `hidden/battle/`，不参与构建；`/battle/:id` 重定向首页。
-- 像素字体使用 Fusion Pixel 8/10/12 与 Cubic 11，字体子集约 254KB。
+- 界面正文使用 Fusion Pixel 12，标题使用 Cubic 11。
 - `npm run content:check` 检查场景图、断链和缺字段。
 
 ## 目录
@@ -94,7 +94,7 @@ npm run deploy:check
 
 ## 字体
 
-像素字体使用 **Fusion Pixel 8/10/12**（OFL，Fontsource 完整字库），16/18px 标题使用 **Cubic 11**（OFL）。字体与许可证在 `public/fonts/`，完整字库在 `fonts-src/`。
+界面正文及小字使用 **Fusion Pixel 12**，标题使用 **Cubic 11**。开场动画也会按场景使用 **Fusion Pixel 8/10**。字体与 OFL 许可证在 `public/fonts/`，完整字库在 `fonts-src/`。
 
 `tools/subset-fonts.py` 从 `src/` 收集全部用字，并补齐 GB2312 常用汉字；字数增删后必须重跑。`tools/build-font-patch.py` 为缺字生成同网格补丁字体。`npm run fonts:check` 可检查用字覆盖率。
 

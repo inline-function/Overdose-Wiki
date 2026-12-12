@@ -93,8 +93,8 @@
   --c-sage: #7f9a6b;
   --c-sage-deep: #4f6b4a;
 
-  --font-8: "Fusion Pixel 8 Patch", "Fusion Pixel 8", "Cubic 11", "MS Gothic", "SimSun", monospace;
-  --font-10: "Fusion Pixel 10 Patch", "Fusion Pixel 10", "Cubic 11", "MS Gothic", "SimSun", monospace;
+  --font-8: var(--font-12);
+  --font-10: var(--font-12);
   --font-12: "Fusion Pixel 12 Patch", "Fusion Pixel 12", "Cubic 11", "MS Gothic", "SimSun", monospace;
   --font-display: "Cubic 11 Patch", "Cubic 11", "Fusion Pixel 12", "MS Gothic", "SimSun", monospace;
   --font-pixel: var(--font-10);
